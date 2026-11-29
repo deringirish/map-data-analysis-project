@@ -1,7 +1,7 @@
 # ⚖️ Minimum Advertised Price (MAP) Data Analysis Engine
 
 [![CI Pipeline](https://github.com/deringirish/Map-Data-Analysis-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/deringirish/Map-Data-Analysis-Project/actions)
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://map-intelligence.streamlit.app)
+[![Live BI Hub](https://img.shields.io/badge/Live%20BI%20Hub-GitHub%20Pages-059669?logo=githubpages&logoColor=white)](https://deringirish.github.io/map-data-analysis-project/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Database](https://img.shields.io/badge/Database-MySQL%208.0-orange.svg?logo=mysql&logoColor=white)](src/database/)
@@ -18,7 +18,7 @@ An enterprise-grade, end-to-end data engineering, statistical analytics, and pre
 ## 🌐 Live Interactive Executive Dashboard
 
 Experience the compliance portal live:  
-👉 **[Launch MAP Compliance BI Hub](https://map-intelligence.streamlit.app)** *(Hosted on Streamlit Community Cloud)*
+👉 **[Launch MAP Compliance BI Hub](https://deringirish.github.io/map-data-analysis-project/)** *(Hosted on GitHub Pages — Zero-Backend Static HTML/CSS/JS)*
 
 * **📅 Time-Series Surveillance Scrubber:** Dynamically filter violation telemetry across all 15 holiday shopping days.
 * **🏷️ Multi-Channel Market Segmentation:** Filter by marketplace (Amazon, Flipkart, Snapdeal, eBay) and category (Personal Computers, Print Hardware, Supplies).
@@ -116,19 +116,19 @@ map-data-analysis-engine/
 │       ├── EXECUTIVE_C_SUITE_BRIEFING.html    # Responsive 1-page executive intelligence HTML
 │       └── EXECUTIVE_C_SUITE_BRIEFING.md      # C-Suite intelligence markdown briefing
 │
+├── docs/                                      # Standalone static Web BI Hub (GitHub Pages)
+│   ├── index.html                             # 4-tab interactive compliance dashboard
+│   ├── css/styles.css                         # Emerald/Slate responsive dashboard theme
+│   └── js/                                    # Pre-aggregated telemetry & simulator logic
+│       ├── data.js                            # Real compliance & elasticity dataset
+│       └── app.js                             # Filters, Chart.js visuals & What-If Simulator
+│
 ├── src/                                       # Core implementation codebase
 │   ├── analytics/                             # Decision support & KPI analytics
 │   │   ├── business_kpis.py                   # Macro financial risk indicators & compliance curves
 │   │   └── policy_simulator.py                # Discount elasticity & suspension what-if simulator
 │   ├── config/                                # Centralized FX rates & margin config
 │   │   └── finance_config.py
-│   ├── dashboard/                             # Streamlit BI application (modular tabs)
-│   │   ├── app.py                             # Main 4-tab Streamlit shell & KPIs
-│   │   ├── theme.py                           # Shared dark-theme Plotly styling
-│   │   ├── tab_overview.py                    # Tab 1: Executive Overview & Time-Series
-│   │   ├── tab_marketplace.py                 # Tab 2: Marketplace & Pareto Concentration
-│   │   ├── tab_compliance.py                  # Tab 3: Suspensions & Notice Explorer
-│   │   └── tab_simulator.py                   # Tab 4: What-If Policy Simulator
 │   ├── database/                              # MySQL 3NF schemas, guardrails & SQL
 │   │   ├── create_tables.sql                  # MySQL 10-table 3NF relational schema
 │   │   ├── analytics_queries.sql              # MySQL 8.0 analytical queries (CTEs & windows)
@@ -159,7 +159,6 @@ map-data-analysis-engine/
 │   └── test_suspension_engine.py              # Escalation boundary tests
 │
 ├── .env.example                               # Database environment template
-├── dashboard.py                               # Root launcher (Streamlit Cloud & local execution)
 ├── main.py                                    # Central CLI orchestration entrypoint
 ├── pyproject.toml                             # uv-managed dependency definitions
 └── uv.lock                                    # Deterministic dependency lockfile
@@ -225,8 +224,8 @@ The platform includes a unified CLI orchestrator to execute specific modules or 
 # Execute the full compliance suite (Guardrails, Suspensions, Charts, Notices, Briefing)
 python main.py --all
 
-# Launch the interactive Streamlit BI Dashboard portal
-python main.py --dashboard    # or: python dashboard.py
+# Open the interactive static Web BI Dashboard in your browser
+python main.py --dashboard
 
 # Run the automated pytest testing suite
 python main.py --tests        # or: uv run pytest

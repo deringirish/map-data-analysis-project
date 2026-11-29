@@ -88,12 +88,12 @@ def run_test_suite():
 
 
 def run_dashboard():
-    import subprocess
+    import webbrowser
     print("\n" + "=" * 65)
-    print(" [DASHBOARD] LAUNCHING STREAMLIT BI HUB (PORT 8501)")
+    print(" [DASHBOARD] OPENING STATIC INTERACTIVE BI HUB (docs/index.html)")
     print("=" * 65)
-    app_path = BASE_DIR / "src" / "dashboard" / "app.py"
-    subprocess.run([sys.executable, "-m", "streamlit", "run", str(app_path)])
+    app_path = BASE_DIR / "docs" / "index.html"
+    webbrowser.open(app_path.resolve().as_uri())
 
 
 def main():
@@ -142,7 +142,7 @@ def main():
     )
     parser.add_argument(
         "--dashboard", action="store_true",
-        help="Launch interactive Streamlit BI application"
+        help="Open interactive static Web BI dashboard (docs/index.html)"
     )
     parser.add_argument(
         "--as-of-date", type=str, default=None,

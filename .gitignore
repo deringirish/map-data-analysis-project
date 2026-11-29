@@ -80,3 +80,6 @@ data_processed/intermediate/
 .coverage
 htmlcov/
 .pytest_cache/
+
+# Private portfolio showcase (not for public repository)
+portfolio_showcase/

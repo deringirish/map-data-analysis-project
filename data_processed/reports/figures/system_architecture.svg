@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="auto" role="img" aria-labelledby="arch-title arch-desc">
   <title id="arch-title">MAP Compliance and Analytics Engine System Architecture</title>
-  <desc id="arch-desc">End-to-end data pipeline from 5 raw input formats through ETL guardrails, 3NF MySQL 8.0 warehouse, SciPy analytics, to legal notices, executive reporting, and Streamlit BI.</desc>
+  <desc id="arch-desc">End-to-end data pipeline from 5 raw input formats through ETL guardrails, 3NF MySQL 8.0 warehouse, SciPy analytics, to legal notices, executive reporting, and static Web BI.</desc>
 
   <defs>
     <style>
@@ -133,14 +133,14 @@
     <text class="mono-text" x="600" y="562" text-anchor="middle">Matplotlib • Seaborn • SciPy</text>
   </g>
 
-  <!-- Output 3: Live Streamlit BI Hub -->
+  <!-- Output 3: Interactive Web BI Hub -->
   <g filter="url(#shadow)">
     <rect class="card-white" x="810" y="410" width="330" height="175" rx="10"/>
     <path class="hdr-emerald" d="M 810 420 Q 810 410 820 410 L 1130 410 Q 1140 410 1140 420 L 1140 450 L 810 450 Z"/>
-    <text class="hdr-text" x="975" y="435" text-anchor="middle">Live Streamlit BI Hub</text>
-    <text class="body-text" x="975" y="482" text-anchor="middle">4-Tab Interactive Decision Portal</text>
+    <text class="hdr-text" x="975" y="435" text-anchor="middle">Interactive Web BI Hub</text>
+    <text class="body-text" x="975" y="482" text-anchor="middle">4-Tab Zero-Backend Portal</text>
     <text class="body-text" x="975" y="508" text-anchor="middle">15-Day Scrubber &amp; Notice Explorer</text>
     <text class="body-text" x="975" y="534" text-anchor="middle">What-If Policy Tolerance Sliders</text>
-    <text class="mono-text" x="975" y="562" text-anchor="middle">map-intelligence.streamlit.app</text>
+    <text class="mono-text" x="975" y="562" text-anchor="middle">GitHub Pages (HTML • CSS • JS)</text>
   </g>
 </svg>

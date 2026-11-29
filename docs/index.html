@@ -30,19 +30,15 @@
         <label class="filter-label" for="filter-end-date">End Date</label>
         <select id="filter-end-date" class="filter-select"></select>
       </div>
-      <div class="filter-field">
-        <label class="filter-label" for="filter-marketplace">Marketplace</label>
-        <select id="filter-marketplace" class="filter-select">
-          <option value="ALL">All Marketplaces</option>
-        </select>
+      <div class="filter-field filter-field-grow">
+        <span class="filter-label">Marketplaces (Multi-Select)</span>
+        <div id="filter-marketplace-chips" class="chip-group" role="group" aria-label="Marketplace Filters"></div>
       </div>
-      <div class="filter-field">
-        <label class="filter-label" for="filter-category">Category</label>
-        <select id="filter-category" class="filter-select">
-          <option value="ALL">All Categories</option>
-        </select>
+      <div class="filter-field filter-field-grow">
+        <span class="filter-label">Categories (Multi-Select)</span>
+        <div id="filter-category-chips" class="chip-group" role="group" aria-label="Category Filters"></div>
       </div>
-      <div class="filter-field">
+      <div class="filter-field filter-field-action">
         <button id="btn-reset-filters" type="button" class="btn-outline">Reset Filters</button>
       </div>
     </section>
@@ -146,17 +142,17 @@
             <h2 class="card-title">Category Suspension &amp; Legal Notice Ledger</h2>
             <p class="card-sub" id="suspensions-count-label">Showing 279 reseller-category enforcement records</p>
           </div>
-          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-            <input id="search-reseller" type="search" class="filter-input" placeholder="Search reseller name..." style="width:220px;">
-            <select id="filter-status" class="filter-select" style="width:210px;">
+          <div class="table-filter-group">
+            <input id="search-reseller" type="search" class="filter-input table-search-input" placeholder="Search reseller name...">
+            <select id="filter-status" class="filter-select table-status-select">
               <option value="ALL">All Escalation Tiers</option>
-              <option value="Critical">Critical (30-Day Freeze)</option>
-              <option value="Formal">Formal Suspension</option>
-              <option value="Conditional">Conditional Probation</option>
+              <option value="CRITICAL_SUSPENSION">Critical (30-Day Freeze)</option>
+              <option value="FORMAL_SUSPENSION">Formal Suspension</option>
+              <option value="CONDITIONAL_PROBATION">Conditional Probation</option>
             </select>
           </div>
         </div>
-        <div class="table-scroll" style="max-height:520px; overflow-y:auto;">
+        <div class="table-scroll table-scroll-tall">
           <table class="data-table">
             <thead>
               <tr>
