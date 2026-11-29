@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="auto" role="img" aria-labelledby="legal-title legal-desc">
+  <title id="legal-title">Automated Legal Warning Notice &amp; 3-Tier Escalation Flow</title>
+  <desc id="legal-desc">Visualizes the generated python-docx legal warning notice structure alongside the 3-tier recidivism escalation protocol.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 800 20px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #64748b; }
+      .doc-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .doc-hdr { fill: #b42828; }
+      .doc-hdr-text { font: 700 13px 'Inter', system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .doc-sub { font: 600 10.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #fecaca; }
+      .sum-box { fill: #fef2f2; stroke: #fecaca; stroke-width: 1; }
+      .tbl-hdr { fill: #0f172a; }
+      .tbl-hdr-txt { font: 700 10.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .tbl-row-even { fill: #f8fafc; }
+      .tbl-txt { font: 500 10.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .tbl-txt-red { font: 700 10.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #b42828; }
+      .tier-card-1 { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .tier-card-2 { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+      .tier-card-3 { fill: #fef2f2; stroke: #b42828; stroke-width: 1.5; }
+      .tier-title-1 { font: 700 13px 'Inter', system-ui, -apple-system, sans-serif; fill: #047857; }
+      .tier-title-2 { font: 700 13px 'Inter', system-ui, -apple-system, sans-serif; fill: #b45309; }
+      .tier-title-3 { font: 700 13px 'Inter', system-ui, -apple-system, sans-serif; fill: #b42828; }
+      .body-txt { font: 500 11.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .muted-txt { font: 500 11px 'Inter', system-ui, -apple-system, sans-serif; fill: #64748b; }
+      .mono-txt { font: 600 10.5px 'JetBrains Mono', ui-monospace, monospace; fill: #047857; }
+      .connector { fill: none; stroke: #047857; stroke-width: 2; stroke-linecap: round; }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="520" rx="12"/>
+
+  <!-- Header -->
+  <text class="title" x="600" y="34" text-anchor="middle">Automated Legal Notice Synthesis &amp; 3-Tier Escalation Protocol</text>
+  <text class="subtitle" x="600" y="56" text-anchor="middle">279 Counsel-Ready .docx Notices  •  100% Audit Lineage via Notice_Doc_Path  •  Charter Objective 4</text>
+
+  <!-- LEFT: DOCX MOCKUP -->
+  <g filter="url(#shadow)">
+    <rect class="doc-card" x="40" y="82" width="540" height="405" rx="10"/>
+    <path class="doc-hdr" d="M 40 92 Q 40 82 50 82 L 570 82 Q 580 82 580 92 L 580 138 L 40 138 Z"/>
+    <text class="doc-hdr-text" x="62" y="108">FORMAL MAP POLICY VIOLATION NOTICE</text>
+    <text class="doc-sub" x="62" y="126">Notice_&lt;HOMOLOGATED_RESELLER&gt;_&lt;CATEGORY&gt;_Warning_Notice.docx</text>
+
+    <!-- Executive Summary Box -->
+    <rect class="sum-box" x="62" y="154" width="496" height="72" rx="6"/>
+    <text class="tbl-txt-red" x="76" y="174">EXECUTIVE AUDIT SUMMARY</text>
+    <text class="body-txt" x="76" y="194">Offending Entity: Canonical Corporate Parent (Homologated)</text>
+    <text class="muted-txt" x="76" y="213">Window: 2025-12-21 to 2026-01-05  •  Channels Audited: Amazon, Flipkart, eBay, Snapdeal</text>
+
+    <!-- Itemized Sub-Category Table -->
+    <rect class="tbl-hdr" x="62" y="242" width="496" height="28" rx="4"/>
+    <text class="tbl-hdr-txt" x="76" y="260">Date</text>
+    <text class="tbl-hdr-txt" x="165" y="260">SKU / Sub-Cat</text>
+    <text class="tbl-hdr-txt" x="305" y="260">Advertised</text>
+    <text class="tbl-hdr-txt" x="395" y="260">LPP Floor</text>
+    <text class="tbl-hdr-txt" x="485" y="260">Deficit</text>
+
+    <rect x="62" y="270" width="496" height="26"/>
+    <text class="tbl-txt" x="76" y="287">2025-12-24</text>
+    <text class="tbl-txt" x="165" y="287">SKU-1042 (PC)</text>
+    <text class="tbl-txt" x="305" y="287">₹42,990</text>
+    <text class="tbl-txt" x="395" y="287">₹46,500</text>
+    <text class="tbl-txt-red" x="485" y="287">-₹3,510</text>
+
+    <rect class="tbl-row-even" x="62" y="296" width="496" height="26"/>
+    <text class="tbl-txt" x="76" y="313">2025-12-26</text>
+    <text class="tbl-txt" x="165" y="313">SKU-2189 (PH)</text>
+    <text class="tbl-txt" x="305" y="313">₹18,450</text>
+    <text class="tbl-txt" x="395" y="313">₹21,000</text>
+    <text class="tbl-txt-red" x="485" y="313">-₹2,550</text>
+
+    <rect x="62" y="322" width="496" height="26"/>
+    <text class="tbl-txt" x="76" y="339">2025-12-31</text>
+    <text class="tbl-txt" x="165" y="339">SKU-0874 (PS)</text>
+    <text class="tbl-txt" x="305" y="339">₹3,190</text>
+    <text class="tbl-txt" x="395" y="339">₹3,850</text>
+    <text class="tbl-txt-red" x="485" y="339">-₹660</text>
+
+    <!-- Legal Clause Footer inside Doc -->
+    <line x1="62" y1="366" x2="558" y2="366" stroke="#e2e8f0" stroke-width="1"/>
+    <text class="body-txt" x="62" y="390">Mandatory Cure Clause: Restore advertised pricing to &#8805; LPP Floor within 48 hours.</text>
+    <text class="muted-txt" x="62" y="412">Failure to cure triggers automated 30-day category freeze or partner termination.</text>
+    <text class="mono-txt" x="62" y="458">Generated via python-docx  •  279 Documents Persisted</text>
+  </g>
+
+  <!-- CONNECTOR FROM DOC TO ESCALATION -->
+  <line class="connector" x1="580" y1="284" x2="646" y2="284" marker-end="url(#arrow)"/>
+
+  <!-- RIGHT: 3-TIER ESCALATION PROTOCOL -->
+  <!-- Tier 1 -->
+  <g filter="url(#shadow)">
+    <rect class="tier-card-1" x="650" y="88" width="510" height="114" rx="10"/>
+    <text class="tier-title-1" x="674" y="116">Tier 1 — Conditional Probation (5 Accounts)</text>
+    <text class="body-txt" x="674" y="142">Trigger: &lt; 7 violation days across the surveillance window</text>
+    <text class="muted-txt" x="674" y="164">Action: 48-hour cure mandate issued via automated .docx notice</text>
+    <text class="mono-txt" x="674" y="186">Status: Monitored for Cure Compliance</text>
+  </g>
+
+  <line class="connector" x1="905" y1="202" x2="905" y2="223" marker-end="url(#arrow)"/>
+
+  <!-- Tier 2 -->
+  <g filter="url(#shadow)">
+    <rect class="tier-card-2" x="650" y="227" width="510" height="114" rx="10"/>
+    <text class="tier-title-2" x="674" y="255">Tier 2 — Formal Suspension (21 Accounts)</text>
+    <text class="body-txt" x="674" y="281">Trigger: 7 – 11 repeat violation days within a product category</text>
+    <text class="muted-txt" x="674" y="303">Action: 30-day category-level wholesale supply suspension</text>
+    <text class="mono-txt" x="674" y="325">Logged in: SUSPENDED_CATEGORIES</text>
+  </g>
+
+  <line class="connector" x1="905" y1="341" x2="905" y2="362" marker-end="url(#arrow)"/>
+
+  <!-- Tier 3 -->
+  <g filter="url(#shadow)">
+    <rect class="tier-card-3" x="650" y="366" width="510" height="114" rx="10"/>
+    <text class="tier-title-3" x="674" y="394">Tier 3 — Critical Suspension (253 Accounts)</text>
+    <text class="body-txt" x="674" y="420">Trigger: &#8805; 12 repeat violation days (chronic recidivism)</text>
+    <text class="muted-txt" x="674" y="442">Action: Mandatory 30-day wholesale freeze &amp; termination review</text>
+    <text class="mono-txt" x="674" y="464">Charter Objective 4 Escalation Complete</text>
+  </g>
+</svg>

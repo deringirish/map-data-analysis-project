@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAP Compliance &amp; Analytics BI Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand-group">
+        <h1 class="brand-title">MAP Compliance &amp; Analytics Hub</h1>
+        <span class="brand-badge">Static BI • Zero Cold Start</span>
+      </div>
+      <div class="header-actions">
+        <a href="https://github.com/deringirish/Map-Data-Analysis-Project" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Global Interactive Filters -->
+    <section class="filter-bar" aria-label="Global Telemetry Filters">
+      <div class="filter-field">
+        <label class="filter-label" for="filter-start-date">Start Date</label>
+        <select id="filter-start-date" class="filter-select"></select>
+      </div>
+      <div class="filter-field">
+        <label class="filter-label" for="filter-end-date">End Date</label>
+        <select id="filter-end-date" class="filter-select"></select>
+      </div>
+      <div class="filter-field">
+        <label class="filter-label" for="filter-marketplace">Marketplace</label>
+        <select id="filter-marketplace" class="filter-select">
+          <option value="ALL">All Marketplaces</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label class="filter-label" for="filter-category">Category</label>
+        <select id="filter-category" class="filter-select">
+          <option value="ALL">All Categories</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <button id="btn-reset-filters" type="button" class="btn-outline">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" role="tablist" aria-label="Dashboard Sections">
+      <button class="tab-btn active" role="tab" data-tab="tab-overview" aria-selected="true">Executive Overview</button>
+      <button class="tab-btn" role="tab" data-tab="tab-marketplace" aria-selected="false">Marketplace &amp; Pareto</button>
+      <button class="tab-btn" role="tab" data-tab="tab-suspensions" aria-selected="false">Suspensions Explorer (279)</button>
+      <button class="tab-btn" role="tab" data-tab="tab-simulator" aria-selected="false">What-If Policy Simulator</button>
+    </nav>
+
+    <!-- TAB 1: EXECUTIVE OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-success">
+          <div id="kpi-compliance" class="kpi-value">--</div>
+          <div class="kpi-label">Compliance Rate</div>
+          <div id="kpi-observations-sub" class="kpi-sub">-- observations audited</div>
+        </div>
+        <div class="kpi-card kpi-danger">
+          <div id="kpi-violations" class="kpi-value">--</div>
+          <div class="kpi-label">Flagged Infractions</div>
+          <div class="kpi-sub">Under-LPP listings isolated</div>
+        </div>
+        <div class="kpi-card kpi-danger">
+          <div id="kpi-deficit" class="kpi-value">--</div>
+          <div class="kpi-label">Cumulative Margin Deficit</div>
+          <div class="kpi-sub">Spot-FX normalized to INR</div>
+        </div>
+        <div class="kpi-card kpi-warn">
+          <div id="kpi-avg-deficit" class="kpi-value">--</div>
+          <div class="kpi-label">Avg Deficit / Breach</div>
+          <div class="kpi-sub">Mean price undercut per infraction</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Daily Violation &amp; Deficit Trajectory</h2>
+          <p class="card-sub">Filtered 15-day surveillance trend across holiday sales</p>
+          <div class="chart-wrap">
+            <canvas id="chart-daily-trend"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Infractions by Product Category</h2>
+          <p class="card-sub">Distribution across Personal Computers, Print Hardware, and Supplies</p>
+          <div class="chart-wrap">
+            <canvas id="chart-category-split"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MARKETPLACE & PARETO CONCENTRATION -->
+    <section id="tab-marketplace" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Marketplace Margin Deficit (₹M)</h2>
+          <p class="card-sub">Cumulative under-MAP erosion by e-commerce channel</p>
+          <div class="chart-wrap">
+            <canvas id="chart-marketplace-deficit"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">80/20 Pareto Offender Concentration</h2>
+          <p class="card-sub">Cumulative % of total ₹211.99M deficit across top corporate resellers</p>
+          <div class="chart-wrap">
+            <canvas id="chart-pareto-curve"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Top 15 Offending Corporate Resellers</h2>
+        <p class="card-sub">Canonical parent entities ranked by cumulative price deficit</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Corporate Reseller</th>
+                <th>Infractions</th>
+                <th>Distinct SKUs</th>
+                <th>Marketplaces</th>
+                <th>Total Deficit (INR)</th>
+              </tr>
+            </thead>
+            <tbody id="pareto-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SUSPENSIONS & NOTICE EXPLORER -->
+    <section id="tab-suspensions" class="tab-panel">
+      <div class="card">
+        <div class="table-controls">
+          <div>
+            <h2 class="card-title">Category Suspension &amp; Legal Notice Ledger</h2>
+            <p class="card-sub" id="suspensions-count-label">Showing 279 reseller-category enforcement records</p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <input id="search-reseller" type="search" class="filter-input" placeholder="Search reseller name..." style="width:220px;">
+            <select id="filter-status" class="filter-select" style="width:210px;">
+              <option value="ALL">All Escalation Tiers</option>
+              <option value="Critical">Critical (30-Day Freeze)</option>
+              <option value="Formal">Formal Suspension</option>
+              <option value="Conditional">Conditional Probation</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll" style="max-height:520px; overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Corporate Reseller</th>
+                <th>Category</th>
+                <th>Days</th>
+                <th>Infractions</th>
+                <th>Marketplaces</th>
+                <th>Total Deficit</th>
+                <th>Escalation Status</th>
+              </tr>
+            </thead>
+            <tbody id="suspensions-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WHAT-IF POLICY & ELASTICITY SIMULATOR -->
+    <section id="tab-simulator" class="tab-panel">
+      <div class="sim-controls">
+        <div class="slider-card">
+          <div class="slider-header">
+            <label class="filter-label" for="sim-discount">Promo Discount Tolerance</label>
+            <span id="sim-discount-val" class="slider-val">+2.0%</span>
+          </div>
+          <input id="sim-discount" type="range" min="0" max="15" step="0.5" value="2">
+          <p class="kpi-sub">Relaxes LPP floor to absorb benign holiday promotional bursts.</p>
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-header">
+            <label class="filter-label" for="sim-critical-days">Critical Freeze Cutoff (Days)</label>
+            <span id="sim-critical-val" class="slider-val">12 days</span>
+          </div>
+          <input id="sim-critical-days" type="range" min="6" max="15" step="1" value="12">
+          <p class="kpi-sub">Minimum distinct violation days for 30-day wholesale freeze.</p>
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-header">
+            <label class="filter-label" for="sim-formal-days">Formal Suspension Cutoff (Days)</label>
+            <span id="sim-formal-val" class="slider-val">7 days</span>
+          </div>
+          <input id="sim-formal-days" type="range" min="3" max="11" step="1" value="7">
+          <p class="kpi-sub">Minimum days for 30-day category-level suspension (&lt; Critical).</p>
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-header">
+            <label class="filter-label" for="sim-pareto-n">Target Top-N Pareto Cures</label>
+            <span id="sim-pareto-val" class="slider-val">Top 62</span>
+          </div>
+          <input id="sim-pareto-n" type="range" min="0" max="100" step="1" value="62">
+          <p class="kpi-sub">Models margin recovered by curing top chronic parent resellers.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-info">
+          <div id="sim-kpi-remaining" class="kpi-value">--</div>
+          <div class="kpi-label">Simulated Remaining Violations</div>
+          <div id="sim-kpi-absorbed" class="kpi-sub">-- absorbed by tolerance</div>
+        </div>
+        <div class="kpi-card kpi-warn">
+          <div id="sim-kpi-recovered" class="kpi-value">--</div>
+          <div class="kpi-label">Benign Deficit Absorbed</div>
+          <div class="kpi-sub">Reclassified under promo allowance</div>
+        </div>
+        <div class="kpi-card kpi-danger">
+          <div id="sim-kpi-frozen" class="kpi-value">--</div>
+          <div class="kpi-label">Accounts Under Critical Freeze</div>
+          <div id="sim-kpi-formal" class="kpi-sub">-- formal | -- probation</div>
+        </div>
+        <div class="kpi-card kpi-success">
+          <div id="sim-kpi-pareto-rec" class="kpi-value">--</div>
+          <div class="kpi-label">Pareto Cure Margin Recovery</div>
+          <div id="sim-kpi-pareto-pct" class="kpi-sub">--% of total deficit</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Policy Impact: Baseline vs. Simulated vs. Absorbed</h2>
+          <p class="card-sub">Red = Baseline | Blue = Remaining under policy | Green = Absorbed</p>
+          <div class="chart-wrap">
+            <canvas id="chart-sim-comparison"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Escalation Tier Distribution</h2>
+          <p class="card-sub">Red = Critical Freeze | Yellow = Formal | Green = Probation</p>
+          <div class="chart-wrap">
+            <canvas id="chart-sim-escalation"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Promotional Discount Elasticity Curve (+0% to +15%)</h2>
+        <p class="card-sub">Remaining infractions and deficit across relaxed LPP discount tolerances</p>
+        <div class="chart-wrap">
+          <canvas id="chart-elasticity"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

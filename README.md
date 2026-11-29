@@ -72,6 +72,8 @@ Quantifies legal enforcement escalation: 253 accounts placed under Critical 30-D
 
 ## 📁 System Architecture & Directory Structure
 
+![System Architecture](data_processed/reports/figures/system_architecture.svg)
+
 ```text
 map-data-analysis-engine/
 │
@@ -167,6 +169,8 @@ map-data-analysis-engine/
 
 ## 🏛️ Relational Database Schema (MySQL 3NF Warehouse)
 
+![3NF Relational Database Schema ERD](data_processed/reports/figures/database_erd.svg)
+
 The system deploys a strictly normalized **3NF Relational Warehouse** across 10 tables:
 
 | # | Table Name | Storage Classification | Row Count | Primary Key | Description |
@@ -261,6 +265,8 @@ For every offending `(Homologated_Reseller, Category)` pair, the reporting engin
 * **Executive Summary Box**: Aggregated SKU infraction count, marketplaces audited, and maximum price deficit.
 * **Itemized Sub-Category Tables**: Alternating navy-shaded rows detailing observation date, advertised price, MAP/LPP floor, deficit, and violation class.
 * **3-Tier Legal Escalation Protocol**: Formal clauses establishing 48-hour cure requirements $\to$ 30-day category freeze $\to$ authorized partner termination.
+
+![Automated Legal Warning Notice & 3-Tier Escalation Flow](data_processed/reports/figures/legal_notice_flow.svg)
 
 ---
 

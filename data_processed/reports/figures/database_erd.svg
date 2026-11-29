@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 710" width="100%" height="auto" role="img" aria-labelledby="erd-title erd-desc">
+  <title id="erd-title">3NF Relational Database Schema (MySQL 8.0)</title>
+  <desc id="erd-desc">Entity-Relationship Diagram of the 10 normalized MySQL 8.0 tables covering master catalogs, entity homologation, promotional rules, telemetry audit trail, and enforcement ledgers.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 800 22px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px 'Inter', system-ui, -apple-system, sans-serif; fill: #64748b; }
+      .tbl-slate { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; }
+      .tbl-emerald { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .tbl-white { fill: #ffffff; stroke: #059669; stroke-width: 1.5; }
+      .hdr-slate { fill: #0f172a; }
+      .hdr-emerald-dark { fill: #047857; }
+      .hdr-emerald { fill: #059669; }
+      .hdr-text { font: 700 12.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .row-count { font: 600 10.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #a7f3d0; }
+      .row-count-slate { font: 600 10.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #cbd5e1; }
+      .pk-text { font: 700 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: #047857; }
+      .col-text { font: 500 11.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .muted-text { font: 500 11px 'Inter', system-ui, -apple-system, sans-serif; fill: #64748b; }
+      .fk-line { fill: none; stroke: #047857; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+      .fk-dashed { fill: none; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 5 4; stroke-linecap: round; }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1240" height="710" rx="12"/>
+
+  <!-- Header -->
+  <text class="title" x="620" y="38" text-anchor="middle">3NF Relational Database Schema (MySQL 8.0 — 10 Tables)</text>
+  <text class="subtitle" x="620" y="62" text-anchor="middle">Master Catalogs  •  Entity Homologation  •  Surveillance Telemetry  •  Legal Enforcement Ledgers</text>
+
+  <!-- ROW 1: MASTER & PRICING BASELINES -->
+  <!-- 1. SKU -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-slate" x="30" y="95" width="270" height="145" rx="10"/>
+    <path class="hdr-slate" d="M 30 105 Q 30 95 40 95 L 290 95 Q 300 95 300 105 L 300 140 L 30 140 Z"/>
+    <text class="hdr-text" x="45" y="116">1. SKU</text>
+    <text class="row-count-slate" x="285" y="116" text-anchor="end">1,594 rows</text>
+    <text class="row-count-slate" x="45" y="132">Master Product Catalog</text>
+    <text class="pk-text" x="45" y="165">PK  SKU</text>
+    <text class="col-text" x="45" y="189">Part_Number, Brand</text>
+    <text class="muted-text" x="45" y="213">Universal SKU registry</text>
+  </g>
+
+  <!-- 2. PL -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-slate" x="335" y="95" width="270" height="145" rx="10"/>
+    <path class="hdr-slate" d="M 335 105 Q 335 95 345 95 L 595 95 Q 605 95 605 105 L 605 140 L 335 140 Z"/>
+    <text class="hdr-text" x="350" y="116">2. PL</text>
+    <text class="row-count-slate" x="590" y="116" text-anchor="end">1,546 rows</text>
+    <text class="row-count-slate" x="350" y="132">Taxonomy Catalog</text>
+    <text class="pk-text" x="350" y="165">PK  (PL, SKU)</text>
+    <text class="col-text" x="350" y="189">FK  SKU → SKU(SKU)</text>
+    <text class="muted-text" x="350" y="213">Product line groupings</text>
+  </g>
+
+  <!-- 3. CATEGORY_MAPPING -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-slate" x="640" y="95" width="270" height="145" rx="10"/>
+    <path class="hdr-slate" d="M 640 105 Q 640 95 650 95 L 900 95 Q 910 95 910 105 L 910 140 L 640 140 Z"/>
+    <text class="hdr-text" x="655" y="116">3. CATEGORY_MAPPING</text>
+    <text class="row-count-slate" x="895" y="116" text-anchor="end">1,546 rows</text>
+    <text class="row-count-slate" x="655" y="132">Taxonomy Hierarchy</text>
+    <text class="pk-text" x="655" y="165">PK  SKU</text>
+    <text class="col-text" x="655" y="189">Category, Sub_Category, PL</text>
+    <text class="muted-text" x="655" y="213">PC, Print Hardware, Supplies</text>
+  </g>
+
+  <!-- 4. PRICE_LIST -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-emerald" x="945" y="95" width="265" height="145" rx="10"/>
+    <path class="hdr-emerald-dark" d="M 945 105 Q 945 95 955 95 L 1200 95 Q 1210 95 1210 105 L 1210 140 L 945 140 Z"/>
+    <text class="hdr-text" x="960" y="116">4. PRICE_LIST</text>
+    <text class="row-count" x="1195" y="116" text-anchor="end">1,546 rows</text>
+    <text class="row-count" x="960" y="132">Financial Baseline</text>
+    <text class="pk-text" x="960" y="165">PK  (PL, SKU)</text>
+    <text class="col-text" x="960" y="189">MAP_Floor, LPP_Base</text>
+    <text class="muted-text" x="960" y="213">Statutory price floor</text>
+  </g>
+
+  <!-- ROW 2: ENTITY, PROMO & TELEMETRY -->
+  <!-- 5. SELLER_MAPPING -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-emerald" x="30" y="300" width="270" height="145" rx="10"/>
+    <path class="hdr-emerald-dark" d="M 30 310 Q 30 300 40 300 L 290 300 Q 300 300 300 310 L 300 345 L 30 345 Z"/>
+    <text class="hdr-text" x="45" y="321">5. SELLER_MAPPING</text>
+    <text class="row-count" x="285" y="321" text-anchor="end">900 rows</text>
+    <text class="row-count" x="45" y="337">Entity Homologation</text>
+    <text class="pk-text" x="45" y="370">PK  SELLER_NAME</text>
+    <text class="col-text" x="45" y="394">homologated_name</text>
+    <text class="muted-text" x="45" y="418">Storefront → Corporate parent</text>
+  </g>
+
+  <!-- 6. PROMOTION -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-emerald" x="335" y="300" width="270" height="145" rx="10"/>
+    <path class="hdr-emerald-dark" d="M 335 310 Q 335 300 345 300 L 595 300 Q 605 300 605 310 L 605 345 L 335 345 Z"/>
+    <text class="hdr-text" x="350" y="321">6. PROMOTION</text>
+    <text class="row-count" x="590" y="321" text-anchor="end">96 rows</text>
+    <text class="row-count" x="350" y="337">Promotional Rules</text>
+    <text class="pk-text" x="350" y="370">PK  (SKU, SEASON)</text>
+    <text class="col-text" x="350" y="394">Discount_Ceiling_Pct</text>
+    <text class="muted-text" x="350" y="418">Approved holiday allowances</text>
+  </g>
+
+  <!-- 7. SELLER_TABLE -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-white" x="640" y="300" width="270" height="145" rx="10"/>
+    <path class="hdr-slate" d="M 640 310 Q 640 300 650 300 L 900 300 Q 910 300 910 310 L 910 345 L 640 345 Z"/>
+    <text class="hdr-text" x="655" y="321">7. SELLER_TABLE</text>
+    <text class="row-count-slate" x="895" y="321" text-anchor="end">147,900 rows</text>
+    <text class="row-count-slate" x="655" y="337">Surveillance Feed</text>
+    <text class="pk-text" x="655" y="370">PK  id (Auto)</text>
+    <text class="col-text" x="655" y="394">Date, Marketplace, SKU, Price</text>
+    <text class="muted-text" x="655" y="418">15-day raw market telemetry</text>
+  </g>
+
+  <!-- 8. PRICE_MONITORING_TABLE -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-white" x="945" y="300" width="265" height="145" rx="10"/>
+    <path class="hdr-emerald-dark" d="M 945 310 Q 945 300 955 300 L 1200 300 Q 1210 300 1210 310 L 1210 345 L 945 345 Z"/>
+    <text class="hdr-text" x="960" y="321">8. PRICE_MONITORING</text>
+    <text class="row-count" x="1195" y="321" text-anchor="end">147,900 rows</text>
+    <text class="row-count" x="960" y="337">360° Audit Ledger</text>
+    <text class="pk-text" x="960" y="370">PK  id (Auto)</text>
+    <text class="col-text" x="960" y="394">FX_Price_INR, LPP, Flag</text>
+    <text class="muted-text" x="960" y="418">FX-normalized compliance log</text>
+  </g>
+
+  <!-- ROW 3: ENFORCEMENT LEDGERS -->
+  <!-- 9. VIOLATION_TABLE -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-emerald" x="190" y="510" width="405" height="160" rx="10"/>
+    <path class="hdr-emerald" d="M 190 520 Q 190 510 200 510 L 585 510 Q 595 510 595 520 L 595 555 L 190 555 Z"/>
+    <text class="hdr-text" x="205" y="531">9. VIOLATION_TABLE</text>
+    <text class="row-count" x="580" y="531" text-anchor="end">15,936 rows</text>
+    <text class="row-count" x="205" y="547">Enforcement Ledger</text>
+    <text class="pk-text" x="205" y="582">PK  id (Auto)   |   FK  SKU, homologated_name</text>
+    <text class="col-text" x="205" y="608">Marketplace, Price_Difference, Violation_Class</text>
+    <text class="muted-text" x="205" y="634">Notice_Doc_Path → 100% lineage to 279 .docx notices</text>
+  </g>
+
+  <!-- 10. SUSPENDED_CATEGORIES -->
+  <g filter="url(#shadow)">
+    <rect class="tbl-emerald" x="645" y="510" width="405" height="160" rx="10"/>
+    <path class="hdr-emerald" d="M 645 520 Q 645 510 655 510 L 1040 510 Q 1050 510 1050 520 L 1050 555 L 645 555 Z"/>
+    <text class="hdr-text" x="660" y="531">10. SUSPENDED_CATEGORIES</text>
+    <text class="row-count" x="1035" y="531" text-anchor="end">279 rows</text>
+    <text class="row-count" x="660" y="547">Escalation Ledger (Charter Objective 4)</text>
+    <text class="pk-text" x="660" y="582">PK  id (Auto)   |   (homologated_name, Category)</text>
+    <text class="col-text" x="660" y="608">Violation_Days, Suspension_Status</text>
+    <text class="muted-text" x="660" y="634">253 Critical Freezes • 21 Formal • 5 Probation</text>
+  </g>
+
+  <!-- RELATIONSHIPS -->
+  <line class="fk-dashed" x1="300" y1="168" x2="331" y2="168" marker-end="url(#arrow-muted)"/>
+  <line class="fk-dashed" x1="605" y1="168" x2="636" y2="168" marker-end="url(#arrow-muted)"/>
+  <line class="fk-line" x1="910" y1="168" x2="941" y2="168" marker-end="url(#arrow)"/>
+
+  <!-- PRICE_LIST -> PRICE_MONITORING -->
+  <line class="fk-line" x1="1077" y1="240" x2="1077" y2="296" marker-end="url(#arrow)"/>
+  <!-- SELLER_TABLE -> PRICE_MONITORING -->
+  <line class="fk-line" x1="910" y1="372" x2="941" y2="372" marker-end="url(#arrow)"/>
+  <!-- PROMOTION -> SELLER_TABLE (dashed rule input) -->
+  <line class="fk-dashed" x1="605" y1="372" x2="636" y2="372" marker-end="url(#arrow-muted)"/>
+
+  <!-- SELLER_MAPPING -> VIOLATION_TABLE -->
+  <path class="fk-line" d="M 165 445 L 165 478 L 320 478 L 320 506" marker-end="url(#arrow)"/>
+  <!-- PRICE_MONITORING -> VIOLATION_TABLE -->
+  <path class="fk-line" d="M 1077 445 L 1077 478 L 490 478 L 490 506" marker-end="url(#arrow)"/>
+  <!-- VIOLATION_TABLE -> SUSPENDED_CATEGORIES -->
+  <line class="fk-line" x1="595" y1="590" x2="641" y2="590" marker-end="url(#arrow)"/>
+</svg>

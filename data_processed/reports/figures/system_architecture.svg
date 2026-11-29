@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="auto" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">MAP Compliance and Analytics Engine System Architecture</title>
+  <desc id="arch-desc">End-to-end data pipeline from 5 raw input formats through ETL guardrails, 3NF MySQL 8.0 warehouse, SciPy analytics, to legal notices, executive reporting, and Streamlit BI.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 800 22px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px 'Inter', system-ui, -apple-system, sans-serif; fill: #64748b; }
+      .card-slate { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; }
+      .card-emerald-tint { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .card-white { fill: #ffffff; stroke: #059669; stroke-width: 1.5; }
+      .card-out-slate { fill: #ffffff; stroke: #475569; stroke-width: 1.5; }
+      .hdr-slate { fill: #0f172a; }
+      .hdr-emerald-dark { fill: #047857; }
+      .hdr-emerald { fill: #059669; }
+      .hdr-text { font: 700 13.5px 'Inter', system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .body-text { font: 500 12px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .mono-text { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: #047857; }
+      .pill-bg { fill: #ffffff; stroke: #a7f3d0; stroke-width: 1; }
+      .pill-bg-slate { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .pill-text { font: 700 11px 'Inter', system-ui, -apple-system, sans-serif; fill: #047857; }
+      .pill-text-slate { font: 700 11px 'Inter', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .connector { fill: none; stroke: #047857; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .bus { fill: none; stroke: #94a3b8; stroke-width: 1.75; stroke-dasharray: 5 4; }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="620" rx="12"/>
+
+  <!-- Header -->
+  <text class="title" x="600" y="38" text-anchor="middle">MAP Compliance &amp; Analytics Engine — System Architecture</text>
+  <text class="subtitle" x="600" y="62" text-anchor="middle">Multi-Format Ingestion  •  Guardrails &amp; FX Parity  •  3NF MySQL 8.0  •  SciPy &amp; Enforcement  •  Automated Deliverables</text>
+
+  <!-- Stage 1: Raw Inputs -->
+  <g filter="url(#shadow)">
+    <rect class="card-slate" x="30" y="95" width="255" height="235" rx="10"/>
+    <path class="hdr-slate" d="M 30 105 Q 30 95 40 95 L 275 95 Q 285 95 285 105 L 285 135 L 30 135 Z"/>
+    <text class="hdr-text" x="157.5" y="120" text-anchor="middle">1. Raw Data Inputs</text>
+    <text class="body-text" x="157.5" y="160" text-anchor="middle">PN_SKU.xml (XML Catalog)</text>
+    <text class="body-text" x="157.5" y="182" text-anchor="middle">product_info.json (JSON)</text>
+    <text class="body-text" x="157.5" y="204" text-anchor="middle">MAP_PL_SKU.yaml (YAML)</text>
+    <text class="body-text" x="157.5" y="226" text-anchor="middle">Pricing &amp; Promo (XLSX)</text>
+    <text class="body-text" x="157.5" y="248" text-anchor="middle">15 Daily Feeds (CSV)</text>
+    <rect class="pill-bg-slate" x="65" y="282" width="185" height="26" rx="13"/>
+    <text class="pill-text-slate" x="157.5" y="299" text-anchor="middle">147,900 Observations</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line class="connector" x1="285" y1="212" x2="321" y2="212" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: ETL & Guardrails -->
+  <g filter="url(#shadow)">
+    <rect class="card-emerald-tint" x="325" y="95" width="265" height="235" rx="10"/>
+    <path class="hdr-emerald-dark" d="M 325 105 Q 325 95 335 95 L 580 95 Q 590 95 590 105 L 590 135 L 325 135 Z"/>
+    <text class="hdr-text" x="457.5" y="120" text-anchor="middle">2. ETL &amp; Guardrails</text>
+    <text class="mono-text" x="457.5" y="160" text-anchor="middle">src/etl/ingest.py &amp; monitor.py</text>
+    <text class="body-text" x="457.5" y="182" text-anchor="middle">Schema, Null &amp; Orphan Checks</text>
+    <text class="body-text" x="457.5" y="204" text-anchor="middle">quarantine_records.csv</text>
+    <text class="body-text" x="457.5" y="226" text-anchor="middle">900 Alias Homologation</text>
+    <text class="body-text" x="457.5" y="248" text-anchor="middle">Spot-FX Parity → INR</text>
+    <rect class="pill-bg" x="365" y="282" width="185" height="26" rx="13"/>
+    <text class="pill-text" x="457.5" y="299" text-anchor="middle">96 Seasonal LPP Ceilings</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line class="connector" x1="590" y1="212" x2="626" y2="212" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: MySQL 8.0 (3NF) -->
+  <g filter="url(#shadow)">
+    <rect class="card-white" x="630" y="95" width="255" height="235" rx="10"/>
+    <path class="hdr-emerald-dark" d="M 630 105 Q 630 95 640 95 L 875 95 Q 885 95 885 105 L 885 135 L 630 135 Z"/>
+    <text class="hdr-text" x="757.5" y="120" text-anchor="middle">3. MySQL 8.0 (3NF)</text>
+    <text class="body-text" x="757.5" y="160" text-anchor="middle">10 Normalized Tables</text>
+    <text class="body-text" x="757.5" y="182" text-anchor="middle">Master &amp; Price Baselines</text>
+    <text class="body-text" x="757.5" y="204" text-anchor="middle">SELLER_TABLE (147,900)</text>
+    <text class="body-text" x="757.5" y="226" text-anchor="middle">PRICE_MONITORING (147,900)</text>
+    <text class="body-text" x="757.5" y="248" text-anchor="middle">VIOLATION_TABLE (15,936)</text>
+    <rect class="pill-bg" x="665" y="282" width="185" height="26" rx="13"/>
+    <text class="pill-text" x="757.5" y="299" text-anchor="middle">CTEs &amp; Window Functions</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line class="connector" x1="885" y1="212" x2="921" y2="212" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Analytics & Enforcement -->
+  <g filter="url(#shadow)">
+    <rect class="card-emerald-tint" x="925" y="95" width="245" height="235" rx="10"/>
+    <path class="hdr-emerald" d="M 925 105 Q 925 95 935 95 L 1160 95 Q 1170 95 1170 105 L 1170 135 L 925 135 Z"/>
+    <text class="hdr-text" x="1047.5" y="120" text-anchor="middle">4. Analytics &amp; Enforcement</text>
+    <text class="body-text" x="1047.5" y="160" text-anchor="middle">Kruskal-Wallis &amp; Mann-Whitney</text>
+    <text class="body-text" x="1047.5" y="182" text-anchor="middle">Pareto 80/20 (62 = 80%)</text>
+    <text class="body-text" x="1047.5" y="204" text-anchor="middle">Suspension Engine (279)</text>
+    <text class="body-text" x="1047.5" y="226" text-anchor="middle">What-If Elasticity Simulator</text>
+    <text class="body-text" x="1047.5" y="248" text-anchor="middle">₹211.99M Deficit Tracked</text>
+    <rect class="pill-bg" x="945" y="282" width="205" height="26" rx="13"/>
+    <text class="pill-text" x="1047.5" y="299" text-anchor="middle">253 Critical • 21 Formal • 5 Prob.</text>
+  </g>
+
+  <!-- Bus Connectors to Output Layer -->
+  <line class="connector" x1="757.5" y1="330" x2="757.5" y2="368"/>
+  <line class="connector" x1="1047.5" y1="330" x2="1047.5" y2="368"/>
+  <line class="connector" x1="225" y1="368" x2="1047.5" y2="368"/>
+  <line class="connector" x1="225" y1="368" x2="225" y2="406" marker-end="url(#arrow)"/>
+  <line class="connector" x1="600" y1="368" x2="600" y2="406" marker-end="url(#arrow)"/>
+  <line class="connector" x1="975" y1="368" x2="975" y2="406" marker-end="url(#arrow)"/>
+
+  <!-- Output 1: Legal Notice Synthesis -->
+  <g filter="url(#shadow)">
+    <rect class="card-out-slate" x="60" y="410" width="330" height="175" rx="10"/>
+    <path class="hdr-slate" d="M 60 420 Q 60 410 70 410 L 380 410 Q 390 410 390 420 L 390 450 L 60 450 Z"/>
+    <text class="hdr-text" x="225" y="435" text-anchor="middle">Legal Notice Synthesis</text>
+    <text class="body-text" x="225" y="482" text-anchor="middle">279 Counsel-Ready .docx Notices</text>
+    <text class="body-text" x="225" y="508" text-anchor="middle">Itemized Sub-Category Audit Tables</text>
+    <text class="body-text" x="225" y="534" text-anchor="middle">100% Notice_Doc_Path Lineage</text>
+    <text class="mono-text" x="225" y="562" text-anchor="middle">48-Hr Cure → 30-Day Freeze</text>
+  </g>
+
+  <!-- Output 2: Executive Reporting -->
+  <g filter="url(#shadow)">
+    <rect class="card-white" x="435" y="410" width="330" height="175" rx="10"/>
+    <path class="hdr-emerald-dark" d="M 435 420 Q 435 410 445 410 L 755 410 Q 765 410 765 420 L 765 450 L 435 450 Z"/>
+    <text class="hdr-text" x="600" y="435" text-anchor="middle">Executive Reporting</text>
+    <text class="body-text" x="600" y="482" text-anchor="middle">6 Publication Charts (300 DPI)</text>
+    <text class="body-text" x="600" y="508" text-anchor="middle">1-Page C-Suite Briefing (HTML &amp; MD)</text>
+    <text class="body-text" x="600" y="534" text-anchor="middle">Kruskal-Wallis &amp; Pareto Insights</text>
+    <text class="mono-text" x="600" y="562" text-anchor="middle">Matplotlib • Seaborn • SciPy</text>
+  </g>
+
+  <!-- Output 3: Live Streamlit BI Hub -->
+  <g filter="url(#shadow)">
+    <rect class="card-white" x="810" y="410" width="330" height="175" rx="10"/>
+    <path class="hdr-emerald" d="M 810 420 Q 810 410 820 410 L 1130 410 Q 1140 410 1140 420 L 1140 450 L 810 450 Z"/>
+    <text class="hdr-text" x="975" y="435" text-anchor="middle">Live Streamlit BI Hub</text>
+    <text class="body-text" x="975" y="482" text-anchor="middle">4-Tab Interactive Decision Portal</text>
+    <text class="body-text" x="975" y="508" text-anchor="middle">15-Day Scrubber &amp; Notice Explorer</text>
+    <text class="body-text" x="975" y="534" text-anchor="middle">What-If Policy Tolerance Sliders</text>
+    <text class="mono-text" x="975" y="562" text-anchor="middle">map-intelligence.streamlit.app</text>
+  </g>
+</svg>
